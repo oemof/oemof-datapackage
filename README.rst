@@ -23,7 +23,7 @@ Overview
 
 .. |commits-since| image:: https://img.shields.io/badge/dynamic/json.svg?label=%2B&url=https%3A%2F%2Fapi.github.com%2Frepos%2Foemof%2Foemof-datapackage%2Fcompare%2Fv0.0.5...dev&query=%24.total_commits&colorB=blue
     :alt: Commits since latest release
-    :target: https://github.com/oemof/oemof-datapackage/compare/v0.0.5...dev
+    :target: https://github.com/oemof/oemof-datapackage/compare/v0.0.6b4...dev
 
 .. |wheel| image:: https://img.shields.io/pypi/wheel/oemof.datapackage.svg
     :alt: PyPI Wheel
