@@ -1,4 +1,4 @@
-__version__ = "0.0.6b4"
+__version__ = "0.0.7"
 __project__ = "oemof.datapackage"
 
 
