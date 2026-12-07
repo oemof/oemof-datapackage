@@ -73,6 +73,12 @@ def read_facade(
     if "name" in facade and facade["name"] in facades:
         return facades[facade["name"]]
     for field, reference in fks.items():
+        if facade.get(field) is None:
+            # Optional reference left empty, e.g. a heat pump without a heat
+            # source bus in a resource where other rows do have one. Nothing
+            # to resolve, keep the value None instead of failing.
+            facade[field] = None
+            continue
         if reference["resource"] in sequence_names:
             # if referenc not found -> set field value to None
             facade[field] = data[reference["resource"]].get(facade[field])

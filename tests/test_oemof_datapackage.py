@@ -72,3 +72,26 @@ def test_conversion_dp_to_json_and_back_to_dp():
     assert (
         metadata_formatted1 == metadata_formatted2
     ), "The metadata of source file and the round converted file do not match"
+
+
+def test_read_facade_keeps_empty_optional_foreign_key():
+    """An empty foreign key field must not break the reader (issue: optional buses)."""
+    from oemof.network import Node
+
+    from oemof.datapackage.datapackage.reading import read_facade
+
+    facades = {}
+    facade = {"name": "heat_pump_air", "type": "node", "bus_in_heat": None}
+    instance = read_facade(
+        facade,
+        facades,
+        create=lambda mapping, f, _: mapping(label=f["name"]),
+        typemap={"node": Node},
+        data={},
+        objects={},
+        sequence_names=set(),
+        fks={"bus_in_heat": {"resource": "bus", "fields": "name"}},
+        resources=None,
+    )
+    assert facade["bus_in_heat"] is None
+    assert facades["heat_pump_air"] is instance
