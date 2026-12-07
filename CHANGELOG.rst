@@ -13,6 +13,7 @@ Features
 
 Fixes
 
+* Empty optional foreign keys (e.g. a heat pump without heat source bus) no longer break ``read_facade``
 * MultiIndexError in postprocessing if more than 2 oemof nodes are given `#174 <https://github.com/oemof/oemof-tabular/issues/174>`_
 * Updated dependencies for datapackage and tableschema
 * Error due to "fake" foreign keys in datapackage resources
